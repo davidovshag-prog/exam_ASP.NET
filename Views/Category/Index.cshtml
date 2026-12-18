@@ -1,0 +1,72 @@
+@model List<CategoryEntity>
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Категорії товарів</title>
+    <style>
+        body { max-width: 620px; margin: 60px auto; padding: 0 18px; font: 18px system-ui; color: #203047; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 14px 8px; border-bottom: 1px solid #dae1ea; }
+        th { background: #f3f6fa; }
+        td:last-child, th:last-child { text-align: right; }
+        button { background: #b52338; color: white; border: none; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+        button:hover { background: #88172a; }
+        p { padding: 12px; background: #edf5ff; }
+    </style>
+</head>
+<body>
+    <h1>Категорії товарів</h1>
+
+    @* Форма додавання категорії *@
+    <form asp-controller="Category" asp-action="Create" method="post"
+          style="display: flex; gap: 10px; margin-bottom: 20px;">
+
+        <input type="text"
+               name="name"
+               placeholder="Введіть назву категорії"
+               maxlength="255"
+               required
+               style="flex: 1; padding: 10px;
+                  border: 1px solid #ccc;
+                  border-radius: 6px;
+                  font-size: 16px;" />
+
+        <button type="submit" style="background: #198754;">
+            Додати
+        </button>
+
+    </form>
+    @if (TempData["Message"] != null)
+    {
+        <p role="status">@TempData["Message"]</p>
+    }
+    @if (Model.Count == 0)
+    {
+        <p>Список категорій порожній.</p>
+    }
+    else
+    {
+        <table>
+            <thead><tr><th>№</th><th>Назва</th><th>Дія</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>
+                        @* Передаємо номер вибраної категорії *@
+                        <form asp-controller="Category" asp-action="Delete" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</body>
+</html>
